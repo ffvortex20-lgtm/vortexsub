@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<title>VortexCripto — Roblox Script Protector</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090a0d;--panel:#101217;--panel2:#141820;--field:#0b0e13;
+  --line:#252b36;--line2:#323a48;--text:#f3f5f8;--muted:#929baa;
+  --accent:#a78bfa;--accent2:#7c5ce7;--green:#54e0a2;--red:#ff7185;
+  --shadow:0 24px 70px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 14% -10%,rgba(124,92,231,.13),transparent 34%),
+    radial-gradient(ellipse at 90% 10%,rgba(72,112,190,.09),transparent 30%),
+    linear-gradient(rgba(167,139,250,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(167,139,250,.025) 1px,transparent 1px),var(--bg);
+  background-size:auto,auto,54px 54px,54px 54px,auto;
+  color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif
+}
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.shell{position:relative;z-index:1}
+.orb{position:absolute;display:block;border-radius:50%;will-change:transform,opacity;pointer-events:none}
+.orb-one{width:560px;height:560px;left:-210px;top:5%;
+ background:radial-gradient(circle,rgba(139,92,246,.28) 0%,rgba(124,92,231,.16) 32%,rgba(124,92,231,.045) 57%,transparent 72%);
+ filter:blur(2px);animation:drift-a 10s ease-in-out infinite alternate}
+.orb-two{width:650px;height:650px;right:-250px;top:24%;
+ background:radial-gradient(circle,rgba(69,116,230,.24) 0%,rgba(82,119,210,.13) 35%,rgba(82,119,210,.035) 60%,transparent 73%);
+ filter:blur(3px);animation:drift-b 12s ease-in-out infinite alternate}
+.orb-three{width:390px;height:390px;left:38%;top:-230px;border:2px solid rgba(167,139,250,.22);
+ box-shadow:0 0 0 22px rgba(167,139,250,.035),0 0 0 48px rgba(167,139,250,.025),0 0 85px rgba(124,92,231,.16);
+ animation:drift-c 14s ease-in-out infinite alternate}
+.orb-four{width:300px;height:300px;right:19%;bottom:-130px;border:2px solid rgba(122,151,230,.2);
+ box-shadow:0 0 0 25px rgba(122,151,230,.035),0 0 0 55px rgba(122,151,230,.022),0 0 70px rgba(82,119,210,.12);
+ animation:drift-d 11s ease-in-out infinite alternate}
+@keyframes drift-a{0%{transform:translate3d(0,0,0) scale(.78)}100%{transform:translate3d(190px,150px,0) scale(1.18)}}
+@keyframes drift-b{0%{transform:translate3d(0,0,0) scale(1.12)}100%{transform:translate3d(-190px,-140px,0) scale(.78)}}
+@keyframes drift-c{0%{transform:translate3d(-100px,0,0) rotate(0deg) scale(.82)}100%{transform:translate3d(130px,220px,0) rotate(65deg) scale(1.12)}}
+@keyframes drift-d{0%{transform:translate3d(110px,70px,0) scale(.72);opacity:.45}100%{transform:translate3d(-160px,-190px,0) scale(1.22);opacity:1}}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1320px;margin:auto;padding:28px 28px 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:46px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:44px;height:44px;border:1px solid rgba(167,139,250,.45);border-radius:14px;
+ display:grid;place-items:center;background:linear-gradient(145deg,#29213f,#171523);
+ color:#c9b8ff;font-size:21px;font-weight:900;box-shadow:0 8px 28px #0007}
+.brand-name{font-size:18px;font-weight:850;letter-spacing:.3px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.top-right{display:flex;align-items:center;gap:10px}
+.status{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);
+ border-radius:30px;color:#c5ccd7;font-size:11px;background:#101319}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #54e0a277}
+.version{color:#7f8998;font:10px/1.2 ui-monospace,monospace}
+.hero{margin-bottom:28px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:#b7a5f4;font-size:10px;
+ font-weight:800;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:13px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-1.5px;font-weight:850}
+h1 span{color:#b7a2ff}
+.hero p{max-width:650px;color:var(--muted);font-size:13px;margin-top:12px}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.stat{border:1px solid var(--line);background:#11141a;border-radius:9px;padding:7px 11px;
+ color:#b8c0cc;font-size:10px}
+.stat b{color:#f1f2f6;margin-right:4px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:17px;align-items:stretch}
+.panel{min-width:0;background:linear-gradient(155deg,rgba(20,24,32,.98),rgba(14,17,23,.98));
+ border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
+.panel-title{display:flex;align-items:center;gap:10px}
+.panel-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;
+ background:rgba(167,139,250,.12);color:#c2b1ff;font-size:15px}
+.panel h2{font-size:12px;font-weight:850;letter-spacing:1.25px;text-transform:uppercase}
+.panel-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.tag{font:9px ui-monospace,monospace;color:#b9a9f3;border:1px solid #514474;
+ background:#211b31;border-radius:6px;padding:5px 7px}
+label.field-label{display:block;color:#c1c8d3;font-size:11px;font-weight:700;margin:15px 0 7px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;
+ background:var(--field);color:var(--text);padding:12px 13px;outline:none;transition:.2s}
+textarea:focus,input[type=text]:focus{border-color:#8c73d7;box-shadow:0 0 0 3px #9b83ed18}
+textarea{min-height:205px;resize:vertical;line-height:1.65;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+input[type=text]{font-size:12px}
+::placeholder{color:#596273}
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1;min-width:0}
+.btn{border:1px solid var(--line2);border-radius:9px;padding:10px 13px;
+ background:#1a202a;color:#e8eaf0;font-size:11px;font-weight:750;transition:.18s}
+.btn:hover{border-color:#8f78d5;background:#222033}
+.btn-primary{border:0;background:linear-gradient(135deg,#b6a0ff,#8568e8);color:#151020;
+ box-shadow:0 7px 22px #8b6be833}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-quiet{background:transparent;color:#aeb7c5}
+.layers{display:flex;gap:7px;flex-wrap:wrap}
+.layers label{display:flex;align-items:center;gap:7px;margin:0;padding:9px 11px;
+ border:1px solid var(--line);border-radius:8px;background:#0d1117;color:#aeb7c5;
+ font-size:10px;font-weight:800;letter-spacing:.7px;cursor:pointer;user-select:none;transition:.18s}
+.layers label:has(input:checked){border-color:#8971d0;background:#211b31;color:#c7b7ff}
+.layers input{width:13px;height:13px;accent-color:#a78bfa}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.preset{border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:#11151c;
+ color:#aab3c1;font-size:10px;font-weight:700}
+.preset:hover{border-color:#8d75d4;color:#c6b6ff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+.actions .btn{flex:1;min-width:120px;padding:13px}
+.message{min-height:20px;margin-top:13px;color:var(--green);font-size:11px}
+.message.err{color:var(--red)}
+.output-card{margin-bottom:13px}
+.output-card:last-of-type{margin-bottom:0}
+.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.output-head b{font-size:10px;letter-spacing:1.2px;color:#c4cbd6}
+.output-actions{display:flex;gap:6px}
+.copy-btn{padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#171c25;
+ color:#bfc7d3;font-size:9px;font-weight:750}
+.copy-btn:hover{border-color:#8971d0;color:#d0c3ff}
+pre{min-height:82px;max-height:250px;overflow:auto;white-space:pre-wrap;word-break:break-all;
+ padding:13px;border:1px solid var(--line);border-radius:9px;background:#090c11;
+ color:#b8d9ca;font:10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+#loaderOut{max-height:285px}
+.output-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.meta-pill{border:1px solid var(--line);border-radius:8px;background:#0d1117;padding:8px 10px;
+ color:#c2cad5;font:10px ui-monospace,monospace;min-width:0;overflow-wrap:anywhere}
+.meta-pill small{display:block;color:#7f8998;font:8px/1.3 Inter,system-ui,sans-serif;
+ letter-spacing:1.1px;margin-bottom:3px}
+.meta-pill.key-pill{flex:1}
+.meta-pill button{margin-left:7px}
+.note{margin-top:17px;padding:11px 12px;border:1px solid #343044;border-radius:9px;
+ background:#171421;color:#aaa3bc;font-size:10px;line-height:1.55}
+.note strong{color:#cbbcff}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;
+ color:#697384;font-size:10px}
+.footer span:last-child{font-family:ui-monospace,monospace}
+
+/* Janela de vídeo integrada */
+.video-gate{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:18px;background:rgba(3,5,9,.82);backdrop-filter:blur(12px)}
+.video-gate.show{display:grid;animation:gate-in .22s ease-out}
+@keyframes gate-in{from{opacity:0}to{opacity:1}}
+.gate-card{width:min(680px,100%);padding:22px;border:1px solid #39334d;border-radius:18px;background:linear-gradient(145deg,#171923,#0e1118);box-shadow:0 28px 90px #000b}
+.gate-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:15px}
+.gate-head h2{font-size:17px;letter-spacing:-.3px}.gate-head p{margin-top:5px;color:var(--muted);font-size:12px}
+.gate-close{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line2);border-radius:9px;background:#171c25;color:#dce1ea;font-size:18px}
+.gate-video{position:relative;width:100%;aspect-ratio:16/9;min-height:180px;overflow:hidden;border:1px solid #343b49;border-radius:12px;background:#050609}
+.gate-video #videoFrame{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.gate-video iframe{position:absolute!important;inset:0;display:block;width:100%!important;height:100%!important;min-height:0;border:0}
+.gate-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.gate-progress span{color:#c4cbd6;font-size:11px}.gate-time{font:800 21px ui-monospace,monospace;color:#c5b4ff!important;font-variant-numeric:tabular-nums}
+.gate-track{height:6px;margin-top:10px;overflow:hidden;border-radius:9px;background:#252936}
+.gate-fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#8c6be8,#bba7ff);transition:width .35s linear}
+.gate-hint{margin-top:11px;color:#8993a3;font-size:10px;line-height:1.5}
+@media(max-width:520px){.gate-card{padding:15px}.gate-head h2{font-size:15px}}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.shell{padding:22px 17px 35px}.topbar{margin-bottom:35px}}
+@media(max-width:520px){.topbar{align-items:flex-start}.top-right{align-items:flex-end;flex-direction:column}
+ .panel{padding:16px}.hero p{font-size:12px}.actions{flex-direction:column}.actions .btn{width:100%}
+ textarea{min-height:180px}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-one"></span><span class="orb orb-two"></span>
+  <span class="orb orb-three"></span><span class="orb orb-four"></span>
+</div>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div><div class="brand-name">VortexCripto</div><div class="brand-sub">Roblox script protection studio</div></div>
+    </div>
+    <div class="top-right">
+      <div class="status"><span class="dot"></span> Ferramenta pronta</div>
+      <span class="version">WEB TOOL · V2.0</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">SCRIPT SECURITY WORKSPACE</div>
+    <h1>Proteja seu código.<br><span>Do seu jeito.</span></h1>
+    <p>Criptografe seus scripts Lua com camadas configuráveis, gere o payload e prepare o loader em uma interface simples e direta.</p>
+    <div class="stats">
+      <div class="stat"><b>05</b> camadas disponíveis</div>
+      <div class="stat"><b>04</b> presets rápidos</div>
+      <div class="stat"><b>100%</b> processamento local</div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><div class="panel-icon">⌘</div><div><h2>Criptografar script</h2><div class="panel-sub">Configure a proteção do seu código</div></div></div>
+        <span class="tag">INPUT.LUA</span>
+      </div>
+
+      <label class="field-label" for="src">Código-fonte</label>
+      <textarea id="src" placeholder="-- Cole seu script Lua aqui&#10;print('Hello, Roblox!')" spellcheck="false"></textarea>
+
+      <label class="field-label" for="name">Nome do arquivo</label>
+      <input type="text" id="name" value="protected_script" spellcheck="false">
+
+      <label class="field-label" for="key">Chave de criptografia</label>
+      <div class="input-row"><input type="text" id="key" value="u6LMTIbManwPWbEs" spellcheck="false"><button type="button" class="btn" onclick="SK.genkey()">Gerar chave</button></div>
+
+      <label class="field-label">Camadas de proteção</label>
+      <div class="layers">
+        <label><input type="checkbox" id="l_xor" checked> XOR</label>
+        <label><input type="checkbox" id="l_caesar"> CAESAR</label>
+        <label><input type="checkbox" id="l_reverse"> REVERSE</label>
+        <label><input type="checkbox" id="l_rotate"> ROTATE</label>
+        <label><input type="checkbox" id="l_base64" checked> BASE64</label>
+      </div>
+      <div class="presets">
+        <button type="button" class="preset" onclick="SK.preset('light')">Light</button>
+        <button type="button" class="preset" onclick="SK.preset('standard')">Standard</button>
+        <button type="button" class="preset" onclick="SK.preset('heavy')">Heavy</button>
+        <button type="button" class="preset" onclick="SK.preset('ultra')">Ultra</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="SK.encrypt()">✦ Criptografar script</button>
+        <button type="button" class="btn btn-quiet" onclick="SK.test()">Executar autoteste</button>
+      </div>
+      <div class="message" id="msg">Pronto para criptografar.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><div class="panel-icon">↗</div><div><h2>Resultado</h2><div class="panel-sub">Payload e loader gerados</div></div></div>
+        <span class="tag">OUTPUT</span>
+      </div>
+
+      <div class="output-card">
+        <div class="output-head"><b>PAYLOAD CRIPTOGRAFADO</b><div class="output-actions"><button type="button" class="copy-btn" onclick="SK.copy('blobOut','payload')">Copiar</button></div></div>
+        <pre id="blobOut">// O payload aparecerá aqui.</pre>
+      </div>
+      <div class="output-card">
+        <div class="output-head"><b>LOADER LUA</b><div class="output-actions">
+          <button type="button" class="copy-btn" onclick="SK.copy('loaderOut','loader')">Copiar</button>
+          <button type="button" class="copy-btn" onclick="SK.download()">Baixar .lua</button>
+        </div></div>
+        <pre id="loaderOut">-- O loader aparecerá aqui.</pre>
+      </div>
+
+      <div class="output-meta">
+        <div class="meta-pill"><small>CAMADAS ATIVAS</small><span id="chipLayers">xor – base64</span></div>
+        <div class="meta-pill key-pill"><small>CHAVE UTILIZADA</small><span id="chipKey">u6LMTIbManwPWbEs</span><button type="button" class="copy-btn" onclick="SK.copyText(document.getElementById('chipKey').textContent,'chave')">Copiar</button></div>
+      </div>
+      <div class="message" id="outMsg"></div>
+      <div class="note"><strong>Observação:</strong> as camadas XOR, Caesar, Reverse, Rotate e Base64 são técnicas de ofuscação/transformação, não criptografia forte. O loader gerado também depende de um ambiente Lua compatível com a função de carregamento utilizada.</div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>VortexCripto · Script Protection Studio</span><span>PROCESSAMENTO NO NAVEGADOR · SEM LOGIN</span></footer>
+</div>
+
+<div class="video-gate" id="videoGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-head">
+      <div><h2 id="gateTitle">Assista ao vídeo por 1 min e 35 s para criptografar</h2><p>O vídeo será reproduzido aqui mesmo. Se iniciar sem áudio, ative o som nos controles do player.</p></div>
+      <button class="gate-close" type="button" aria-label="Fechar" onclick="SK.closeGate()">×</button>
+    </div>
+    <div class="gate-video"><div id="videoFrame"></div></div>
+    <div class="gate-progress"><span id="gateStatus">Reproduza o vídeo para iniciar a contagem</span><span class="gate-time" id="gateTime">01:35</span></div>
+    <div class="gate-track"><div class="gate-fill" id="gateFill"></div></div>
+    <p class="gate-hint">A contagem avança enquanto o vídeo está reproduzindo. Se pausar, o contador também pausa.</p>
+  </div>
+</div>
+
+<script>
+/* Sons originais de interface */
+const VortexSound=(function(){
+ let ctx=null;
+ function tone(freq,when,duration,type,volume){
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)return;
+   if(!ctx)ctx=new AudioCtx();
+   if(ctx.state==="suspended")ctx.resume();
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type=type||"sine";osc.frequency.setValueAtTime(freq,ctx.currentTime+when);
+   gain.gain.setValueAtTime(.0001,ctx.currentTime+when);
+   gain.gain.exponentialRampToValueAtTime(volume||.035,ctx.currentTime+when+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+when+duration);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(ctx.currentTime+when);osc.stop(ctx.currentTime+when+duration+.025);
+  }catch(e){}
+ }
+ return {
+  click:function(){tone(520,0,.055,"sine",.018);tone(760,.025,.065,"sine",.012);},
+  success:function(){tone(523,0,.13,"sine",.035);tone(659,.09,.15,"sine",.032);tone(784,.19,.22,"sine",.03);},
+  error:function(){tone(220,0,.12,"triangle",.025);tone(165,.09,.16,"triangle",.02);}
+ };
+})();
+(function(){
+ document.addEventListener("click",function(e){
+  const b=e.target.closest("button");
+  if(b&&!b.disabled)VortexSound.click();
+ });
+})();
+</script>
+
+<script>
+// Player YouTube incorporado e contador de reprodução.
+let vortexPlayer=null;
+let gateInterval=null;
+let gateRemaining=95;
+let gateApiLoading=false;
+let gateOpened=false;
+
+function loadYouTubeApi(){
+ if(window.YT&&window.YT.Player){
+  createVortexPlayer();
+  return;
+ }
+ if(gateApiLoading)return;
+
+ gateApiLoading=true;
+ window.onYouTubeIframeAPIReady=function(){
+  gateApiLoading=false;
+  createVortexPlayer();
+ };
+
+ const script=document.createElement("script");
+ script.src="https://www.youtube.com/iframe_api";
+ script.async=true;
+ script.onerror=function(){
+  gateApiLoading=false;
+  document.getElementById("gateStatus").textContent=
+   "Não foi possível carregar o player do YouTube. Confira sua conexão.";
+ };
+ document.head.appendChild(script);
+}
+
+function createVortexPlayer(){
+ const host=document.getElementById("videoFrame");
+ if(!host||!gateOpened||!window.YT||!window.YT.Player)return;
+
+ if(vortexPlayer&&typeof vortexPlayer.destroy==="function"){
+  try{vortexPlayer.destroy();}catch(e){}
+ }
+
+ host.innerHTML="";
+ const rect=host.getBoundingClientRect();
+
+ vortexPlayer=new YT.Player("videoFrame",{
+  width:Math.max(280,Math.round(rect.width)),
+  height:Math.max(158,Math.round(rect.height)),
+  videoId:"vRkuvMBQv00",
+  playerVars:{
+   autoplay:1,
+   playsinline:1,
+   rel:0,
+   controls:1,
+   fs:1,
+   origin:location.origin
+  },
+  events:{
+   onReady:function(event){
+    try{
+     event.target.mute();
+     event.target.playVideo();
+    }catch(error){}
+   },
+   onStateChange:function(event){
+    const status=document.getElementById("gateStatus");
+    if(!status)return;
+
+    if(event.data===1){
+     status.textContent="Vídeo reproduzindo · contagem em andamento";
+    }else if(event.data===2){
+     status.textContent="Vídeo pausado · contagem parada";
+    }else if(event.data===0){
+     status.textContent="Vídeo terminou.";
+    }
+   },
+   onError:function(event){
+    const status=document.getElementById("gateStatus");
+    if(status){
+     status.textContent=
+      "O YouTube bloqueou a incorporação deste vídeo. Código: "+event.data;
+    }
+   }
+  }
+ });
+}
+
+function updateGate(){
+ const time=document.getElementById("gateTime");
+ const fill=document.getElementById("gateFill");
+ const status=document.getElementById("gateStatus");
+
+ const minutes=Math.floor(gateRemaining/60);
+ const seconds=gateRemaining%60;
+
+ time.textContent=
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
+
+ fill.style.width=((95-gateRemaining)/95*100)+"%";
+
+ let playing=false;
+ try{
+  playing=!!(
+   vortexPlayer&&
+   vortexPlayer.getPlayerState&&
+   vortexPlayer.getPlayerState()===1
+  );
+ }catch(e){}
+
+ if(status&&playing){
+  status.textContent="Vídeo reproduzindo · contagem em andamento";
+ }
+}
+
+function startVideoGate(){
+ const gate=document.getElementById("videoGate");
+
+ gateOpened=true;
+ gateRemaining=95;
+ gate.classList.add("show");
+ updateGate();
+ loadYouTubeApi();
+
+ if(gateInterval)clearInterval(gateInterval);
+
+ gateInterval=setInterval(function(){
+  let playing=false;
+
+  try{
+   playing=!!(
+    vortexPlayer&&
+    vortexPlayer.getPlayerState&&
+    vortexPlayer.getPlayerState()===1
+   );
+  }catch(e){}
+
+  if(playing){
+   gateRemaining=Math.max(0,gateRemaining-1);
+   updateGate();
+  }
+
+  if(gateRemaining<=0){
+   clearInterval(gateInterval);
+   gateInterval=null;
+   gateOpened=false;
+   gate.classList.remove("show");
+
+   try{
+    if(vortexPlayer&&vortexPlayer.destroy){
+     vortexPlayer.destroy();
+    }
+   }catch(e){}
+
+   vortexPlayer=null;
+   document.getElementById("videoFrame").innerHTML="";
+   window.SK.encryptNow();
+  }
+ },1000);
+}
+
+window.SK=(function(){
+ "use strict";
+
+ const $=id=>document.getElementById(id);
+ const enc=new TextEncoder();
+ const dec=new TextDecoder();
+
+ const DEF=[
+  ["xor","l_xor"],
+  ["caesar","l_caesar"],
+  ["reverse","l_reverse"],
+  ["rotate","l_rotate"],
+  ["base64","l_base64"]
+ ];
+
+ const PRESETS={
+  light:["xor","base64"],
+  standard:["xor","caesar","base64"],
+  heavy:["xor","caesar","reverse","base64"],
+  ultra:["xor","caesar","reverse","rotate","base64"]
+ };
+
+ function toB64(bytes){
+  let s="";
+  for(let i=0;i<bytes.length;i++){
+   s+=String.fromCharCode(bytes[i]);
+  }
+  return btoa(s);
+ }
+
+ function fromB64(text){
+  const raw=atob(String(text).replace(/[^A-Za-z0-9+/=]/g,""));
+  const out=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+  return out;
+ }
+
+ function cleanKey(key){
+  return String(key||"").replace(/[^A-Za-z0-9]/g,"");
+ }
+
+ function list(){
+  return DEF.filter(x=>$(x[1]).checked).map(x=>x[0]);
+ }
+
+ function setList(layers){
+  DEF.forEach(x=>{
+   $(x[1]).checked=layers.indexOf(x[0])>=0;
+  });
+  chips();
+ }
+
+ function applyLayers(bytes,layers,key,encrypt){
+  let data=Uint8Array.from(bytes);
+  const keyBytes=Array.from(enc.encode(key));
+  const shift=keyBytes.reduce((a,b)=>(a+b)%256,0);
+  const order=encrypt?layers:layers.slice().reverse();
+
+  for(const layer of order){
+   if(layer==="xor"){
+    for(let i=0;i<data.length;i++){
+     data[i]=data[i]^keyBytes[i%keyBytes.length];
+    }
+   }else if(layer==="caesar"){
+    for(let i=0;i<data.length;i++){
+     data[i]=encrypt?
+      (data[i]-shift+256)%256:
+      (data[i]+shift)%256;
+    }
+   }else if(layer==="reverse"){
+    data=Uint8Array.from(data).reverse();
+   }else if(layer==="rotate"){
+    if(data.length){
+     const amount=shift%data.length;
+     if(amount){
+      data=encrypt?
+       Uint8Array.from([...data.slice(amount),...data.slice(0,amount)]):
+       Uint8Array.from([...data.slice(data.length-amount),...data.slice(0,data.length-amount)]);
+     }
+    }
+   }else if(layer==="base64"){
+    data=encrypt?
+     Uint8Array.from(enc.encode(toB64(data))):
+     fromB64(dec.decode(data));
+   }
+  }
+  return data;
+ }
+
+ function encryptLua(source,key,layers){
+  return toB64(applyLayers(enc.encode(source),layers,key,true));
+ }
+
+ function decryptLua(blob,key,layers){
+  return dec.decode(applyLayers(fromB64(blob),layers,key,false));
+ }
+
+ function buildLoader(blob,key,layers,name){
+  const layerList="{"+layers.map(layer=>'"'+layer+'"').join(", ")+"}";
+
+  return `-- LuaCoder-compatible Protected Script
+-- Name: ${name||"protected_script"}
+-- Layers: ${layers.join(" → ")}
+-- Do not edit below this line.
+
+local __LC_KEY = "${key}"
+local __LC_PAYLOAD = "${blob}"
+local __LC_LAYERS = ${layerList}
+
+local function __lc_bxor(a, b)
+  local r, m = 0, 1
+  for _ = 0, 7 do
+    local x, y = a % 2, b % 2
+    if x ~= y then r = r + m end
+    a, b, m = math.floor(a / 2), math.floor(b / 2), m * 2
+  end
+  return r
+end
+
+local function __lc_xor(data, key)
+  local out, keyLength = {}, #key
+  if keyLength == 0 then return data end
+  for index = 1, #data do
+    out[index] = string.char(__lc_bxor(
+      string.byte(data, index),
+      string.byte(key, ((index - 1) % keyLength) + 1)
+    ))
+  end
+  return table.concat(out)
+end
+
+local function __lc_caesar_inv(data, key)
+  local shift = 0
+  for index = 1, #key do
+    shift = (shift + string.byte(key, index)) % 256
+  end
+  local out = {}
+  for index = 1, #data do
+    out[index] = string.char((string.byte(data, index) + shift) % 256)
+  end
+  return table.concat(out)
+end
+
+local function __lc_reverse(data)
+  return string.reverse(data)
+end
+
+local function __lc_rotate_inv(data, key)
+  local amount = 0
+  for index = 1, #key do
+    amount = (amount + string.byte(key, index)) % math.max(#data, 1)
+  end
+  if #data == 0 or amount == 0 then return data end
+  amount = amount % #data
+  return string.sub(data, #data-amount+1)..string.sub(data,1,#data-amount)
+end
+
+local __lc_b64chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local __lc_b64lookup = {}
+
+for index = 1, #__lc_b64chars do
+  __lc_b64lookup[string.sub(__lc_b64chars,index,index)] = index-1
+end
+
+local function __lc_b64dec(data)
+  data = string.gsub(data, "[^"..__lc_b64chars.."=]", "")
+  local out, buffer, bits = {}, 0, 0
+
+  for index = 1, #data do
+    local char = string.sub(data,index,index)
+    if char == "=" then break end
+    local value = __lc_b64lookup[char]
+    if value == nil then error("Invalid Base64 payload",0) end
+
+    buffer = buffer*64+value
+    bits = bits+6
+
+    if bits>=8 then
+      bits=bits-8
+      local byte=math.floor(buffer/(2^bits))
+      buffer=buffer%(2^bits)
+      out[#out+1]=string.char(byte)
+    end
+  end
+
+  return table.concat(out)
+end
+
+local __lc_ops = {
+  xor=function(data,key)return __lc_xor(data,key)end,
+  caesar=function(data,key)return __lc_caesar_inv(data,key)end,
+  reverse=function(data)return __lc_reverse(data)end,
+  rotate=function(data,key)return __lc_rotate_inv(data,key)end,
+  base64=function(data)return __lc_b64dec(data)end,
+}
+
+local function __lc_decrypt(payload,key,layers)
+  local data=payload
+
+  for index=#layers,1,-1 do
+    local layer=layers[index]
+    local op=__lc_ops[layer]
+
+    if not op then
+      error("Unsupported encryption layer: "..tostring(layer),0)
+    end
+
+    if layer=="reverse" or layer=="base64" then
+      data=op(data)
+    else
+      data=op(data,key)
+    end
+  end
+
+  return data
+end
+
+local function __lc_b64(payload)
+  local chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+  local lookup={}
+
+  for index=1,#chars do
+    lookup[string.sub(chars,index,index)]=index-1
+  end
+
+  payload=string.gsub(payload,"[^"..chars.."=]","")
+  local out,buffer,bits={},0,0
+
+  for index=1,#payload do
+    local char=string.sub(payload,index,index)
+    if char=="=" then break end
+
+    local value=lookup[char]
+    if value==nil then error("Invalid encrypted payload",0) end
+
+    buffer=buffer*64+value
+    bits=bits+6
+
+    if bits>=8 then
+      bits=bits-8
+      local byte=math.floor(buffer/(2^bits))
+      buffer=buffer%(2^bits)
+      out[#out+1]=string.char(byte)
+    end
+  end
+
+  return table.concat(out)
+end
+
+local __lc_loader=loadstring
+if not __lc_loader then
+  error("loadstring is unavailable in this Roblox context.",0)
+end
+
+local __lc_source=__lc_decrypt(__lc_b64(__LC_PAYLOAD),__LC_KEY,__LC_LAYERS)
+local __lc_fn,__lc_err=__lc_loader(__lc_source,"@protected_script")
+
+if not __lc_fn then
+  error(__lc_err or "Failed to load protected script",0)
+end
+
+__lc_fn()
+`;
+ }
+
+ function say(text,error){
+  const message=$("msg");
+  message.textContent=text;
+  message.className="message"+(error?" err":"");
+ }
+
+ function outSay(text,error){
+  const message=$("outMsg");
+  message.textContent=text;
+  message.className="message"+(error?" err":"");
+ }
+
+ function chips(){
+  $("chipLayers").textContent=list().join(" – ");
+  $("chipKey").textContent=$("key").value;
+ }
+
+ DEF.forEach(item=>$(item[1]).addEventListener("change",chips));
+ $("key").addEventListener("input",chips);
+ chips();
+
+ function selectText(id){
+  const element=$(id);
+  const range=document.createRange();
+  range.selectNodeContents(element);
+  const selection=window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+ }
+
+ function oldCopy(text,label,id){
+  try{
+   const textarea=document.createElement("textarea");
+   textarea.value=text;
+   textarea.style.position="fixed";
+   textarea.style.top="0";
+   textarea.style.left="0";
+   textarea.style.width="2em";
+   textarea.style.height="2em";
+   textarea.style.opacity="0";
+   document.body.appendChild(textarea);
+   textarea.focus();
+   textarea.select();
+   textarea.setSelectionRange(0,text.length);
+   const ok=document.execCommand("copy");
+   document.body.removeChild(textarea);
+
+   if(ok){
+    outSay((label||"texto")+" copiado.");
+    return;
+   }
+  }catch(e){}
+
+  if(id){
+   selectText(id);
+   outSay("Selecione e use Ctrl+C.",true);
+  }
+ }
+
+ function copyText(text,label,id){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   try{
+    navigator.clipboard.writeText(text)
+     .then(()=>outSay((label||"texto")+" copiado."))
+     .catch(()=>oldCopy(text,label,id));
+    return;
+   }catch(e){}
+  }
+  oldCopy(text,label,id);
+ }
+
+ function run(){
+  const source=$("src").value;
+  const key=cleanKey($("key").value);
+  const layers=list();
+
+  if(!source.trim()){
+   say("Cole um script primeiro.",true);
+   return null;
+  }
+  if(!key){
+   say("Chave vazia.",true);
+   return null;
+  }
+  if(!layers.length){
+   say("Marque ao menos uma camada.",true);
+   return null;
+  }
+
+  $("key").value=key;
+
+  try{
+   const payload=encryptLua(source,key,layers);
+
+   if(decryptLua(payload,key,layers)!==source){
+    throw new Error("Autoteste falhou");
+   }
+
+   return {
+    payload:payload,
+    loader:buildLoader(payload,key,layers,$("name").value.trim()||"protected_script"),
+    key:key,
+    layers:layers
+   };
+  }catch(error){
+   say("Erro: "+error.message,true);
+   return null;
+  }
+ }
+
+ return {
+  preset:function(name){
+   setList(PRESETS[name]||PRESETS.light);
+  },
+
+  encrypt:function(){
+   const source=$("src").value;
+   const key=cleanKey($("key").value);
+   const layers=list();
+
+   if(!source.trim()){
+    say("Cole um script primeiro.",true);
+    VortexSound.error();
+    return;
+   }
+   if(!key){
+    say("Chave vazia.",true);
+    VortexSound.error();
+    return;
+   }
+   if(!layers.length){
+    say("Marque ao menos uma camada.",true);
+    VortexSound.error();
+    return;
+   }
+
+   startVideoGate();
+  },
+
+  encryptNow:function(){
+   const result=run();
+   if(!result)return;
+
+   $("blobOut").textContent=result.payload;
+   $("loaderOut").textContent=result.loader;
+   chips();
+
+   say("OK · "+result.layers.join(" → ")+" · payload e loader prontos.");
+   VortexSound.success();
+   outSay("Use copiar ou baixar o loader.");
+  },
+
+  closeGate:function(){
+   gateOpened=false;
+
+   if(gateInterval){
+    clearInterval(gateInterval);
+    gateInterval=null;
+   }
+
+   $("videoGate").classList.remove("show");
+
+   try{
+    if(vortexPlayer&&vortexPlayer.destroy){
+     vortexPlayer.destroy();
+    }
+   }catch(e){}
+
+   vortexPlayer=null;
+   $("videoFrame").innerHTML="";
+  },
+
+  test:function(){
+   const source="print('teste ok')";
+   const key=cleanKey($("key").value)||"testkey";
+   const layers=list();
+
+   try{
+    const payload=encryptLua(source,key,layers);
+    const output=decryptLua(payload,key,layers);
+    const ok=output===source;
+
+    say(ok?"Teste OK · ida e volta funcionando":"Teste falhou",!ok);
+
+    if(ok)VortexSound.success();
+    else VortexSound.error();
+   }catch(error){
+    say("Teste falhou: "+error.message,true);
+    VortexSound.error();
+   }
+  },
+
+  genkey:function(){
+   const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+   const random=crypto.getRandomValues(new Uint8Array(32));
+   let key="";
+
+   for(let i=0;i<random.length;i++){
+    key+=alphabet[random[i]%alphabet.length];
+   }
+
+   $("key").value=key;
+   chips();
+  },
+
+  data:function(){
+   return {
+    name:$("name").value||"protected_script",
+    key:cleanKey($("key").value),
+    layers:list(),
+    payload:$("blobOut").textContent,
+    loader:$("loaderOut").textContent,
+    source:$("src").value
+   };
+  },
+
+  load:function(project){
+   $("name").value=project.name||"protected_script";
+   $("key").value=project.key||"";
+   $("src").value=project.source||"";
+   setList(Array.isArray(project.layers)?project.layers:[]);
+   $("blobOut").textContent=project.payload||"";
+   $("loaderOut").textContent=project.loader||"";
+   say("Projeto carregado: "+project.name);
+  },
+
+  copy:function(id,label){
+   const text=$(id).textContent;
+
+   if(!text||text.indexOf("aparecerá aqui")>=0){
+    outSay("Gere o loader primeiro.",true);
+    return;
+   }
+
+   copyText(text,label,id);
+  },
+
+  copyText:function(text,label){
+   copyText(text,label||"texto",null);
+  },
+
+  download:function(){
+   const code=$("loaderOut").textContent;
+
+   if(!code||code.indexOf("-- LuaCoder-compatible")!==0){
+    outSay("Gere o loader antes de baixar.",true);
+    return;
+   }
+
+   try{
+    const name=($("name").value||"protected_script")
+     .replace(/[^A-Za-z0-9_-]/g,"")||"protected_script";
+
+    const url=URL.createObjectURL(
+     new Blob([code],{type:"text/plain;charset=utf-8"})
+    );
+
+    const link=document.createElement("a");
+    link.style.display="none";
+    link.href=url;
+    link.download=name+".lua";
+
+    document.body.appendChild(link);
+    link.click();
+
+    window.setTimeout(function(){
+     document.body.removeChild(link);
+     URL.revokeObjectURL(url);
+    },1000);
+
+    outSay("Download iniciado: "+link.download);
+   }catch(error){
+    outSay("Download falhou: "+error.message,true);
+   }
+  }
+ };
+})();
+
+(function(){
+ const source=document.getElementById("src");
+ const name=document.getElementById("name");
+
+ source.addEventListener("input",function(){
+  document.title="VortexCripto — "+(name.value||"Novo script");
+ });
+
+ name.addEventListener("input",function(){
+  document.title="VortexCripto — "+(name.value||"Novo script");
+ });
+})();
+</script>
+</body>
+</html>
